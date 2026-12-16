@@ -1,14 +1,7 @@
-from orion_intelligence.evaluate import summarize
+from orion_intelligence.evaluate import analyse
 
-
-def test_summary_calculates_metrics():
-    sample = [{
-        "cell_id": "cell-001",
-        "throughput_mbps": 100.0,
-        "latency_ms": 20.0,
-        "packet_loss_pct": 0.5,
-        "resource_utilization_pct": 60.0,
-    }]
-    result = summarize(sample)
-    assert result["record_count"] == 1
-    assert result["cells"]["cell-001"]["mean_latency_ms"] == 20.0
+def test_congestion_baseline():
+    rows = [{"cellId":"cell-1","throughputMbps":10,"latencyMs":50,"packetLossPct":1,"utilizationPct":90}]
+    result = analyse(rows)
+    assert result[0]["congestionCandidate"] is True
+    assert result[0]["samples"] == 1

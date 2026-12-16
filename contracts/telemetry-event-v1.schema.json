@@ -1,0 +1,18 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "ORION telemetry event v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["eventId", "scenarioId", "cellId", "timestamp", "throughputMbps", "latencyMs", "packetLossPct", "utilizationPct", "activeUes"],
+  "properties": {
+    "eventId": {"type": "string", "minLength": 1},
+    "scenarioId": {"type": "string", "minLength": 1},
+    "cellId": {"type": "string", "minLength": 1},
+    "timestamp": {"type": "string", "format": "date-time"},
+    "throughputMbps": {"type": "number", "minimum": 0},
+    "latencyMs": {"type": "number", "minimum": 0},
+    "packetLossPct": {"type": "number", "minimum": 0, "maximum": 100},
+    "utilizationPct": {"type": "number", "minimum": 0, "maximum": 100},
+    "activeUes": {"type": "integer", "minimum": 0}
+  }
+}

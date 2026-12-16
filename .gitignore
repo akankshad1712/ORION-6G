@@ -1,32 +1,12 @@
-# Python
-__pycache__/
-*.py[cod]
+.env
 .venv/
-venv/
+__pycache__/
 .pytest_cache/
-.mypy_cache/
-.ruff_cache/
-dist/
-build/
-*.egg-info/
-
-# Java
+*.py[cod]
 target/
-.idea/
-*.iml
-
-# Node
 node_modules/
 .next/
 out/
-
-# Secrets and local state
-.env
-.env.*
-!.env.example
+dist/
 *.log
-*.sqlite3
-
-# Generated experiment outputs
-experiments/results/*
-!experiments/results/.gitkeep
+telemetry.jsonl

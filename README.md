@@ -1,281 +1,236 @@
-<div align="center">
-
 # ◈ ORION 6G
 ### AI-Native RAN Intelligence · Digital Twin · Safe Network Orchestration
 
-**A research-grade, cloud-native software platform for reproducible AI-RAN experimentation**
+A CPU-first, locally runnable research platform for experimenting with telemetry-driven decision support in a simulated multi-cell Radio Access Network (RAN).
 
-[![Architecture](https://img.shields.io/badge/Architecture-Distributed-6C63FF?style=for-the-badge)](#-system-architecture)
-[![Research](https://img.shields.io/badge/Focus-AI--RAN-00A896?style=for-the-badge)](#-research-program)
-[![Runtime](https://img.shields.io/badge/Runtime-CPU--First-2563EB?style=for-the-badge)](#-resource-aware-development)
-[![Status](https://img.shields.io/badge/Status-Research%20Prototype-F59E0B?style=for-the-badge)](#-project-status)
+![Python](https://img.shields.io/badge/Python-3.11+-3776AB?logo=python&logoColor=white)
+![Java](https://img.shields.io/badge/Java-21-ED8B00?logo=openjdk&logoColor=white)
+![Spring Boot](https://img.shields.io/badge/Spring%20Boot-3.4-6DB33F?logo=springboot&logoColor=white)
+![PostgreSQL](https://img.shields.io/badge/PostgreSQL-16-4169E1?logo=postgresql&logoColor=white)
+![Kafka](https://img.shields.io/badge/Kafka-Event%20Streaming-231F20?logo=apachekafka&logoColor=white)
+![Next.js](https://img.shields.io/badge/Next.js-15-000000?logo=nextdotjs&logoColor=white)
+![License](https://img.shields.io/badge/License-MIT-blue)
 
-*From network telemetry to explainable, safety-constrained decisions — with every experiment reproducible.*
-
-</div>
+> **Scope:** ORION 6G is a software research testbed. It does not transmit radio signals, control live telecom infrastructure, claim 3GPP/O-RAN certification, or demonstrate real-world 6G performance.
 
 ---
 
-## ◈ The vision
+## 1. What it does
 
-ORION 6G is an ambitious research and engineering platform that investigates how AI-assisted intelligence can improve decision-making in simulated Radio Access Networks (RANs).
+ORION provides an end-to-end local workflow:
 
-It combines a deterministic network digital twin, distributed telemetry, machine-learning inference, constrained optimization, a policy safety gate, and a Java orchestration control plane. The system is designed to study the **performance–reliability–fairness trade-off** rather than simply produce a dashboard.
+1. A deterministic Python simulator generates per-cell RAN-like telemetry.
+2. The simulator publishes telemetry events to Kafka (or writes JSONL in standalone mode).
+3. A Java Spring Boot control plane accepts telemetry, persists records in PostgreSQL, and exposes experiment/metrics APIs.
+4. A lightweight Python intelligence module computes baselines and flags congestion candidates.
+5. A Next.js dashboard displays current cell metrics from the control-plane API.
+6. Tests validate the simulator, analytics, and Java API boundaries.
 
-> **Research question:** Can a predictive, safety-constrained orchestration loop improve resource-allocation outcomes over conventional baselines under changing traffic and imperfect telemetry?
+The current implementation uses transparent rule-based congestion detection. It is intentionally not marketed as a trained production ML model.
 
-ORION is a **software research testbed**. It does not transmit radio signals, control operator infrastructure, or claim standards certification.
-
-## ✦ Why this is different
-
-| Dimension | Typical portfolio demo | ORION 6G research direction |
-|---|---|---|
-| Network environment | Static sample data | Seeded, multi-cell digital-twin scenarios |
-| Intelligence | One classifier | Prediction + anomaly detection + constrained decisioning |
-| Decisions | Display recommendations | Validate, approve, simulate, verify and compensate |
-| Distributed systems | Single API | Event contracts, idempotency, replay and failure handling |
-| Evaluation | Screenshot/demo | Baselines, repeated trials, confidence intervals and ablations |
-| Governance | Basic login | Policy checks, stale-state rejection and audit trail |
-| Research quality | Unrepeatable notebook | Versioned scenarios, seeds, code commit and experiment protocol |
-
-## ◈ Research program
-
-The repository is organized around three falsifiable experiments.
-
-| Experiment | Research question | Baselines | Measures |
-|---|---|---|---|
-| **R1 — Predictive intelligence** | Does forecasting provide earlier congestion warning than reactive thresholds? | Fixed threshold, moving average | MAE/RMSE, precision, recall, lead time, false alarms |
-| **R2 — Resource allocation** | Can a constrained policy improve the throughput/latency/fairness trade-off? | Round-robin, proportional-fair-inspired heuristic | Throughput, latency, packet loss, Jain fairness |
-| **R3 — Safe orchestration** | Do validation, version checks and rollback reduce unsafe or failed actions? | Direct simulated action, policy-gated action | Rejection rate, failed actions, recovery time, violations |
-
-**No result is pre-claimed.** Results belong in `experiments/results/` only after running the documented protocol.
-
-## ◈ System architecture
+## 2. Architecture
 
 ```mermaid
-flowchart TB
-  subgraph TWIN["01 · DIGITAL TWIN — Python"]
-    SC["Scenario Registry"]
-    SIM["Multi-cell / UE Simulator"]
-    TRAF["Traffic & Channel Abstractions"]
-    SC --> SIM --> TRAF
-  end
-
-  subgraph DATA["02 · DISTRIBUTED TELEMETRY"]
-    AD["Telemetry Adapter"]
-    BUS[("Event Bus · Kafka extension")]
-    PROC["Event Validation / Deduplication"]
-    AD --> BUS --> PROC
-  end
-
-  subgraph AI["03 · NETWORK INTELLIGENCE — Python"]
-    FE["Feature Pipeline"]
-    AN["Anomaly Detection"]
-    FC["Congestion Forecasting"]
-    FE --> AN
-    FE --> FC
-  end
-
-  subgraph DEC["04 · DECISION INTELLIGENCE"]
-    OPT["Candidate Policy / Optimizer"]
-    SAFE["Safety & Fairness Gate"]
-    OPT --> SAFE
-  end
-
-  subgraph CTRL["05 · CONTROL PLANE — Java / Spring Boot"]
-    API["Experiment & Policy API"]
-    EXEC["Simulation Execution Adapter"]
-    VERIFY["Outcome Verification / Compensation"]
-    API --> EXEC --> VERIFY
-  end
-
-  subgraph GOV["06 · GOVERNANCE & OBSERVABILITY"]
-    DB[("PostgreSQL")]
-    AUD["Decision / Audit History"]
-    OBS["Metrics · Logs · Traces"]
-  end
-
-  TWIN --> AD
-  PROC --> FE
-  AN --> OPT
-  FC --> OPT
-  SAFE --> API
-  VERIFY --> TWIN
-  PROC --> DB
-  API --> DB
-  SAFE --> AUD
-  CTRL --> OBS
-  AI --> OBS
+flowchart LR
+    SIM[Python RAN-like Simulator] -->|Telemetry JSON| K[(Kafka)]
+    SIM -->|Standalone JSONL| JSONL[(JSONL file)]
+    K --> CP[Java Spring Boot Control Plane]
+    CP --> DB[(PostgreSQL)]
+    CP --> API[REST API]
+    API --> UI[Next.js Dashboard]
+    JSONL --> INT[Python Intelligence Baseline]
+    DB --> AUD[Persisted telemetry and audit-ready records]
 ```
 
-### Architectural boundaries
+### Service responsibilities
 
-- **Python owns** simulation, feature engineering, model training/inference and research evaluation.
-- **Java owns** experiment lifecycle, policy workflows, execution state, audit and orchestration boundaries.
-- **PostgreSQL owns** durable experiment/control-plane state.
-- **Event contracts own** cross-language compatibility. Services must not reach into each other's private tables.
-- **The safety gate owns** permission to execute a proposed action in the simulator. AI output is never executable authority.
+| Component | Responsibility | Implementation |
+|---|---|---|
+| Simulator | Deterministic multi-cell telemetry | Python |
+| Intelligence | Aggregation and congestion baseline | Python |
+| Event transport | Telemetry topic | Kafka |
+| Control plane | Ingestion and read APIs | Java 21 / Spring Boot |
+| Persistence | Telemetry records | PostgreSQL |
+| Web console | Live metrics view | Next.js / TypeScript |
+| Local environment | Service orchestration | Docker Compose |
 
-## ✦ Principal-architecture concerns
-
-The project deliberately explores concerns associated with large distributed systems. These are architecture and research goals—not a claim that a solo project confers a Principal Engineer title.
-
-| Concern | ORION design |
-|---|---|
-| Fault isolation | Bounded queues, timeouts, circuit-breaker-ready adapters |
-| Delivery semantics | At-least-once event flow + idempotent effects |
-| State concurrency | Versioned configurations and optimistic locking |
-| Decision safety | Freshness, bounds, fairness and policy validation |
-| Recoverability | Execution state machine, verification and compensation |
-| Reproducibility | Scenario version, seed, dataset hash, model version, Git SHA |
-| Multi-tenancy | Tenant boundary in domain model; enable after single-tenant validation |
-| Operability | SLO proposals, structured logs, metrics, traces and runbooks |
-| Security | OIDC/RBAC design, least privilege, secret hygiene |
-| Cost control | CPU-first profiles, bounded simulation and optional cloud acceleration |
-
-## ◈ Repository map
+## 3. Repository structure
 
 ```text
-ORION-6G/
+ORION-6G-Full/
 ├── apps/
-│   ├── simulator/             # Python deterministic RAN-like simulator
-│   ├── intelligence/          # ML features, baselines, evaluation
-│   ├── control-plane/         # Java/Spring Boot orchestration service
-│   └── web/                   # Future Next.js research console
-├── contracts/
-│   ├── events/                # Versioned event schemas
-│   └── api/                   # API contracts
+│   ├── simulator/                 # Python deterministic simulator
+│   ├── intelligence/              # JSONL metrics and congestion baseline
+│   ├── control-plane/              # Spring Boot REST + Kafka consumer
+│   └── web/                        # Next.js dashboard
 ├── database/
-│   └── migrations/            # PostgreSQL migrations
+│   └── init/001_schema.sql
+├── contracts/
+│   └── telemetry-event-v1.schema.json
+├── infra/
+│   └── docker-compose.yml
+├── scripts/
+│   ├── run-simulator.ps1
+│   └── run-analysis.ps1
 ├── docs/
-│   ├── architecture/          # ADRs, trust boundaries, failure model
-│   ├── research/              # Hypotheses and methodology
-│   ├── security/              # Threat model
-│   └── operations/            # Runbooks and SLOs
-├── experiments/
-│   ├── configs/               # Reproducible scenarios
-│   ├── scripts/               # Run and compare experiments
-│   └── results/               # Generated results (not fabricated)
-├── infrastructure/
-│   ├── compose/               # Lightweight local profile
-│   └── monitoring/            # Prometheus configuration
-├── tests/
-│   ├── contract/
-│   ├── integration/
-│   └── research/
-└── scripts/                   # Windows / cross-platform helpers
+│   ├── architecture.md
+│   ├── research-methodology.md
+│   ├── security.md
+│   └── operations.md
+├── .env.example
+├── .gitignore
+└── README.md
 ```
 
-## ◈ Quick start — Windows 11 / 8 GB RAM
+## 4. Quick start (Docker)
 
-ORION is intentionally **CPU-first**. The initial prototype requires no NVIDIA GPU, radio hardware, Kubernetes cluster or paid cloud account.
+### Requirements
 
-### Prerequisites
+- Docker Desktop with Compose v2
+- 8 GB RAM recommended for the lightweight local profile
+- Ports `3000`, `8080`, `5432`, `9092` available
 
-- Python 3.11+
-- Git
-- Optional: Java 21 + Maven for the control-plane module
-- Optional: Docker Desktop / WSL2 for later infrastructure modules
+### Start the platform
 
-### Run the simulator
+```powershell
+Copy-Item .env.example .env
+docker compose -f infra/docker-compose.yml up --build
+```
 
-PowerShell:
+Open:
+- Dashboard: http://localhost:3000
+- Control-plane health: http://localhost:8080/actuator/health
+- API metrics: http://localhost:8080/api/v1/metrics
+- Kafka broker: `localhost:9092` (host access)
+
+The simulator runs as a one-shot container and publishes a small deterministic telemetry batch to Kafka. The control-plane consumer stores events in PostgreSQL.
+
+### Generate another telemetry batch
+
+In a second terminal:
+
+```powershell
+docker compose -f infra/docker-compose.yml run --rm simulator
+```
+
+### Stop
+
+```powershell
+docker compose -f infra/docker-compose.yml down
+```
+
+To remove local database and Kafka data too:
+
+```powershell
+docker compose -f infra/docker-compose.yml down -v
+```
+
+## 5. Run Python modules without Docker
+
+Python 3.11+ is required.
 
 ```powershell
 cd apps/simulator
 py -3.11 -m venv .venv
 .\.venv\Scripts\Activate.ps1
-python -m pip install --upgrade pip
-pip install -e ".[dev]"
-python -m orion_simulator.cli --scenario ../../experiments/configs/baseline.json --out ../../experiments/results/baseline.jsonl
+python -m pip install -e .
+python -m orion_simulator.cli --cells 3 --steps 60 --out ../../telemetry.jsonl
 ```
 
-### Run the baseline evaluation
+Analyse generated telemetry:
 
 ```powershell
 cd ../intelligence
 py -3.11 -m venv .venv
 .\.venv\Scripts\Activate.ps1
-pip install -e ".[dev]"
-python -m orion_intelligence.evaluate --input ../../experiments/results/baseline.jsonl
+python -m pip install -e .
+python -m orion_intelligence.evaluate --input ../../telemetry.jsonl
 ```
 
-### Run tests
+Run tests from each Python module:
 
 ```powershell
+python -m pip install pytest
 pytest
 ```
 
-See [`docs/operations/local-development.md`](docs/operations/local-development.md) for memory-aware setup.
+## 6. API
 
-## ◈ Research methodology
-
-1. **Freeze the scenario.** Record topology, traffic profile, seed and simulator version.
-2. **Define baselines first.** Implement simple, explainable policies before AI.
-3. **Split data correctly.** Avoid temporal leakage; keep evaluation scenarios unseen.
-4. **Repeat trials.** Use multiple seeds and report distributions, not one lucky run.
-5. **Ablate components.** Remove forecasting, safety checks or fairness constraints and measure the difference.
-6. **Report limitations.** Synthetic simulation is not evidence of live network performance.
-
-### Proposed metrics
-
-| Metric | Definition / interpretation |
-|---|---|
-| Throughput (Mbps) | Successfully served simulated traffic per cell |
-| Latency (ms) | Simulated end-to-end delay proxy |
-| Packet loss (%) | Fraction of offered packets not served |
-| Jain fairness | \((\sum x_i)^2 / (n\sum x_i^2)\) |
-| Forecast MAE | Mean absolute prediction error |
-| Detection recall | Fraction of injected anomalies detected |
-| False-positive rate | Fraction of normal samples flagged |
-| Decision violation rate | Actions breaching declared constraints |
-| Recovery time | Time from injected fault to verified recovery |
-
-## ✦ Roadmap
-
-| Phase | Scope | Exit evidence |
+| Method | Endpoint | Description |
 |---|---|---|
-| P0 | Research foundation + simulator | Reproducible JSONL dataset |
-| P1 | Intelligence baselines | Metrics report and held-out evaluation |
-| P2 | Java control plane + persistence | Experiment lifecycle API |
-| P3 | Event streaming | Duplicate/replay/failure tests |
-| P4 | Constrained optimization | Baseline comparison |
-| P5 | Safe orchestration | Rejection, verification and rollback tests |
-| P6 | O-RAN/Sionna integration | Documented adapter and scoped experiment |
-| P7 | Research release | Reproducible report, demo and release tag |
+| `GET` | `/actuator/health` | Service health |
+| `GET` | `/api/v1/metrics` | Latest aggregate metrics |
+| `GET` | `/api/v1/telemetry?limit=100` | Recent telemetry |
+| `POST` | `/api/v1/telemetry` | Ingest one telemetry event |
+| `GET` | `/api/v1/experiments` | List experiment records |
 
-## ◈ NVIDIA / telecom research extensions
+Example event:
 
-- **NVIDIA Sionna:** progressively replace or augment the lightweight abstraction with wireless channel, PHY or system-level simulation where the host environment supports it.
-- **NVIDIA AI Aerial:** treat as an advanced integration target requiring compatible software, infrastructure and hardware; not a local prerequisite.
-- **O-RAN concepts:** model RIC-inspired control loops and xApp/rApp-like application boundaries. Do not claim O-RAN conformance without implementing and validating the relevant specifications and interfaces.
+```json
+{
+  "eventId": "demo-cell-1-0001",
+  "scenarioId": "baseline",
+  "cellId": "cell-1",
+  "timestamp": "2026-01-01T00:00:00Z",
+  "throughputMbps": 82.5,
+  "latencyMs": 18.2,
+  "packetLossPct": 0.4,
+  "utilizationPct": 71.0,
+  "activeUes": 24
+}
+```
 
-Useful official resources:
-- [NVIDIA Sionna](https://nvlabs.github.io/sionna/)
-- [NVIDIA Aerial documentation](https://docs.nvidia.com/aerial/)
-- [O-RAN Alliance](https://www.o-ran.org/)
+## 7. Research plan
 
-## ◈ Engineering standards
+| Experiment | Question | Baseline | Metrics |
+|---|---|---|---|
+| R1: Congestion signal | Can telemetry identify high-load cells? | Fixed utilization threshold | Precision, recall, false alarms |
+| R2: Traffic variation | How do metrics change with offered load? | Seeded simulator scenarios | Throughput, latency, loss |
+| R3: Event reliability | Are duplicate events safely handled? | Repeated event IDs | Duplicate count, stored records |
 
-- Keep API and event contracts versioned.
-- Use UTC timestamps and explicit units in every metric.
-- Never silently discard malformed telemetry.
-- Never execute stale or unvalidated decisions.
-- Make retries bounded and idempotent.
-- Store experiment provenance with every result.
-- Do not commit secrets, private datasets or generated virtual environments.
-- Prefer small, measurable increments over a large untestable microservice fleet.
+Do not report performance gains until you run controlled experiments with repeated seeds and publish the results.
 
-## ◈ Current project status
+## 8. Safety and engineering boundaries
 
-**Scaffold status:** initial research prototype and architecture scaffold. The simulator and baseline evaluation are implemented as the first runnable vertical slice. Java control plane, streaming infrastructure, web console, Sionna integration and production-grade security are planned extension points and must not be represented as completed.
+- AI/rule output is advisory; it cannot directly configure radio equipment.
+- Telemetry values are simulated and are not measurements from a live network.
+- Event IDs are unique and database ingestion is idempotent.
+- Secrets belong in environment variables, never in source control.
+- The included local credentials are development-only defaults.
+- Kafka and PostgreSQL are single-node development services, not production HA deployments.
+- Add authentication, authorization, TLS, retention policies, load testing, and operational alerting before any real deployment.
 
----
+## 9. Roadmap
 
-<div align="center">
+- [x] Deterministic multi-cell telemetry simulator
+- [x] JSONL export and baseline analytics
+- [x] Kafka telemetry publishing
+- [x] Java REST ingestion and Kafka consumer
+- [x] PostgreSQL persistence with event idempotency
+- [x] Next.js metrics dashboard
+- [ ] Trained forecasting/anomaly models with held-out evaluation
+- [ ] Policy-gated optimization and rollback workflow
+- [ ] O-RAN/Sionna research adapters
+- [ ] Authentication, TLS, production hardening and multi-node resilience
+
+## 10. Local development commands
+
+```powershell
+# Validate compose configuration
+docker compose -f infra/docker-compose.yml config
+
+# Build and start
+docker compose -f infra/docker-compose.yml up --build
+
+# Inspect logs
+docker compose -f infra/docker-compose.yml logs -f control-plane
+
+# Check repository changes
+git status
+```
+
+## 11. Honest project status
+
+This repository is a functional local prototype spanning the simulator, event pipeline, API, persistence, baseline analytics and dashboard. It is not a production telecom platform or proof of Principal Engineer-level operating experience. Its value comes from implementing, testing, measuring and explaining the trade-offs as the system evolves.
 
 **ORION 6G · Research with evidence. Architecture with accountability.**
-
-*Build the experiment. Measure the outcome. Publish the limitations.*
-
-</div>

@@ -1,19 +1,15 @@
 [build-system]
-requires = ["setuptools>=68", "wheel"]
+requires = ["setuptools>=68"]
 build-backend = "setuptools.build_meta"
 
 [project]
 name = "orion-simulator"
-version = "0.1.0"
-description = "Deterministic multi-cell RAN-like research simulator"
+version = "1.0.0"
 requires-python = ">=3.11"
-dependencies = []
+dependencies = ["kafka-python>=2.0.2"]
 
-[project.optional-dependencies]
-dev = ["pytest>=8", "ruff>=0.6"]
+[project.scripts]
+orion-simulate = "orion_simulator.cli:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]
-
-[tool.pytest.ini_options]
-testpaths = ["tests"]

@@ -1,20 +1,14 @@
 [build-system]
-requires = ["setuptools>=68", "wheel"]
+requires = ["setuptools>=68"]
 build-backend = "setuptools.build_meta"
 
 [project]
 name = "orion-intelligence"
-version = "0.1.0"
-description = "Baseline analytics and research evaluation for ORION 6G"
+version = "1.0.0"
 requires-python = ">=3.11"
-dependencies = []
 
-[project.optional-dependencies]
-ml = ["numpy>=1.26", "scikit-learn>=1.4"]
-dev = ["pytest>=8", "ruff>=0.6"]
+[project.scripts]
+orion-analyse = "orion_intelligence.evaluate:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]
-
-[tool.pytest.ini_options]
-testpaths = ["tests"]

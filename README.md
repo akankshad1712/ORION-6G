@@ -1,90 +1,89 @@
-# ◈ ORION 6G
 
+# ◈ ORION 6G
 ### Open Research & Intelligent Orchestration Network for 6G
 
-\<p align="center">
-&#x20; \<strong>A Modular 6G Network Research, Simulation & Intelligence Platform\</strong>
-\</p>
+<p align="center">
+  <strong>A Modular 6G Network Research, Simulation & Intelligence Platform</strong>
+  <br/>
+  <em>Simulate. Observe. Analyse. Orchestrate. Evolve.</em>
+</p>
 
-\<p align="center">
-&#x20; \<em>Simulate. Observe. Analyse. Orchestrate. Evolve.\</em>
-\</p>
+<p align="center">
+  <img src="https://img.shields.io/badge/Python-3.11%2B-3776AB?style=for-the-badge&logo=python&logoColor=white"/>
+  <img src="https://img.shields.io/badge/Java-21-ED8B00?style=for-the-badge&logo=openjdk&logoColor=white"/>
+  <img src="https://img.shields.io/badge/Spring_Boot-3.4-6DB33F?style=for-the-badge&logo=springboot&logoColor=white"/>
+  <img src="https://img.shields.io/badge/Apache_Kafka-Streaming-231F20?style=for-the-badge&logo=apachekafka&logoColor=white"/>
+  <img src="https://img.shields.io/badge/PostgreSQL-Database-4169E1?style=for-the-badge&logo=postgresql&logoColor=white"/>
+  <img src="https://img.shields.io/badge/Next.js-15-000000?style=for-the-badge&logo=nextdotjs&logoColor=white"/>
+  <img src="https://img.shields.io/badge/Docker-Containerized-2496ED?style=for-the-badge&logo=docker&logoColor=white"/>
+</p>
 
-\<p align="center">
-&#x20; ![Python]\([https://img.shields.io/badge/Python-3.11%2B-3776AB?style=for-the-badge&logo=python&logoColor=white](https://img.shields.io/badge/Python-3.11%2B-3776AB?style=for-the-badge\&logo=python\&logoColor=white))
-&#x20; ![Java]\([https://img.shields.io/badge/Java-21-ED8B00?style=for-the-badge&logo=openjdk&logoColor=white](https://img.shields.io/badge/Java-21-ED8B00?style=for-the-badge\&logo=openjdk\&logoColor=white))
-&#x20; ![Spring Boot]\([https://img.shields.io/badge/Spring%20Boot-3.4-6DB33F?style=for-the-badge&logo=springboot&logoColor=white](https://img.shields.io/badge/Spring%20Boot-3.4-6DB33F?style=for-the-badge\&logo=springboot\&logoColor=white))
-&#x20; ![Kafka]\([https://img.shields.io/badge/Apache%20Kafka-Streaming-231F20?style=for-the-badge&logo=apachekafka&logoColor=white](https://img.shields.io/badge/Apache%20Kafka-Streaming-231F20?style=for-the-badge\&logo=apachekafka\&logoColor=white))
-&#x20; ![PostgreSQL]\([https://img.shields.io/badge/PostgreSQL-Database-4169E1?style=for-the-badge&logo=postgresql&logoColor=white](https://img.shields.io/badge/PostgreSQL-Database-4169E1?style=for-the-badge\&logo=postgresql\&logoColor=white))
-&#x20; ![Next.js]\([https://img.shields.io/badge/Next.js-15-000000?style=for-the-badge&logo=nextdotjs&logoColor=white](https://img.shields.io/badge/Next.js-15-000000?style=for-the-badge\&logo=nextdotjs\&logoColor=white))
-&#x20; ![Docker]\([https://img.shields.io/badge/Docker-Containerized-2496ED?style=for-the-badge&logo=docker&logoColor=white](https://img.shields.io/badge/Docker-Containerized-2496ED?style=for-the-badge\&logo=docker\&logoColor=white))
-\</p>
-
-\<p align="center">
-&#x20; \<a href="#-overview">Overview\</a> •
-&#x20; \<a href="#-architecture">Architecture\</a> •
-&#x20; \<a href="#-technology-stack">Technology\</a> •
-&#x20; \<a href="#-quick-start">Quick Start\</a> •
-&#x20; \<a href="#-api-reference">API\</a> •
-&#x20; \<a href="#-roadmap">Roadmap\</a>
-\</p>
+<p align="center">
+  <a href="#overview">Overview</a> •
+  <a href="#architecture">Architecture</a> •
+  <a href="#technology-stack">Technology</a> •
+  <a href="#getting-started">Getting Started</a> •
+  <a href="#roadmap">Roadmap</a>
+</p>
 
 ---
 
-## ◈ 01 — Project Overview
+<a id="overview"></a>
+## ◈ 01 — THE VISION
 
-**ORION 6G** is a modular research-oriented platform designed to explore network simulation, telemetry processing, intelligent analytics, and network orchestration concepts inspired by emerging sixth-generation (6G) communication systems.
+**ORION 6G** is a modular research-oriented platform exploring intelligent network simulation, telemetry processing, analytics, and orchestration concepts inspired by emerging sixth-generation communication systems.
 
-The platform combines a deterministic Python-based network simulator, an analytics module, a Java Spring Boot control plane, Kafka-based telemetry ingestion, PostgreSQL persistence, and a Next.js monitoring interface.
+It brings together simulation, event-driven processing, backend engineering, data persistence, and monitoring into one extensible software environment.
 
-Rather than attempting to implement a complete 6G telecommunications network, ORION 6G provides an extensible software environment for experimenting with selected network-management concepts.
+> Build a research environment where network behaviour can be simulated, observed, measured, analysed, and improved through reproducible experiments.
 
-### The Core Idea
+### Core Capabilities
 
-Modern communication networks need more than connectivity. They need systems that can:
+- Deterministic multi-cell network simulation.
+- Network telemetry generation and processing.
+- Event-driven communication using Apache Kafka.
+- Java-based network control-plane services.
+- Structured persistence with PostgreSQL.
+- Python-based network analytics.
+- Web-based monitoring and visualization.
+- Extensible foundations for future network intelligence.
 
-- Observe network conditions.
-- Process high-volume telemetry.
-- Identify performance degradation.
-- Evaluate network behaviour.
-- Support automated operational decisions.
-- Provide visibility into network performance.
-
-ORION 6G explores these capabilities through a modular and extensible architecture.
-
-> **Research positioning:** ORION 6G is a software research prototype inspired by 6G network architecture concepts. It is not a standards-compliant 6G implementation, a live radio access network, or a replacement for telecommunications infrastructure.
-
----
-
-## ✦ 02 — Platform Capabilities
-
-| Capability              | Implementation       | Purpose                                  |
-| ----------------------- | -------------------- | ---------------------------------------- |
-| Network simulation      | Python               | Generate deterministic network telemetry |
-| Analytics engine        | Python               | Evaluate network measurements            |
-| Control plane           | Java + Spring Boot   | Expose APIs and manage telemetry         |
-| Event streaming         | Apache Kafka         | Transport telemetry events               |
-| Data persistence        | PostgreSQL           | Store telemetry and experiment data      |
-| Monitoring interface    | Next.js + TypeScript | Display metrics and recent events        |
-| Container orchestration | Docker Compose       | Run local development services           |
-| Event contracts         | JSON Schema          | Define telemetry structure               |
-
-### Design Principles
-
-1. **Modularity:** Independent components with clearly defined responsibilities.
-2. **Observability:** Make network behaviour measurable and understandable.
-3. **Reproducibility:** Use deterministic simulation inputs for repeatable experiments.
-4. **Extensibility:** Keep interfaces open for future algorithms and services.
-5. **Data consistency:** Define structured telemetry contracts.
-6. **Engineering transparency:** Clearly distinguish implemented features from future research work.
+**Project scope:** ORION 6G is a software research prototype. It does not implement a physical 6G radio network or claim 3GPP standards compliance.
 
 ---
 
-## ◈ 03 — System Architecture
+## ✦ 02 — PLATFORM AT A GLANCE
+
+| Layer | Technology | Responsibility |
+|---|---|---|
+| Simulation | Python | Generate simulated network telemetry |
+| Intelligence | Python | Evaluate network measurements |
+| Control Plane | Java, Spring Boot | Expose APIs and process telemetry |
+| Event Streaming | Apache Kafka | Transport telemetry events |
+| Persistence | PostgreSQL | Store structured network data |
+| Dashboard | Next.js, TypeScript | Display metrics and events |
+| Infrastructure | Docker Compose | Run local services |
+| Contracts | JSON Schema | Define event structure |
+
+### Engineering Principles
+
+| Principle | Description |
+|---|---|
+| Modularity | Independent components with defined responsibilities |
+| Observability | Network measurements should be visible and understandable |
+| Reproducibility | Deterministic simulation enables repeatable experiments |
+| Extensibility | Architecture supports future algorithms and services |
+| Data Consistency | Structured contracts connect producers and consumers |
+| Transparency | Implemented capabilities remain distinct from planned work |
+
+---
+
+<a id="architecture"></a>
+## ◈ 03 — SYSTEM ARCHITECTURE
 
 ```mermaid
 flowchart TB
-    subgraph SIM["01 · SIMULATION LAYER"]
+    subgraph SIM["01 · SIMULATION"]
         A["Python Network Simulator"]
         B["Network Metrics Generator"]
         A --> B
@@ -92,12 +91,12 @@ flowchart TB
 
     subgraph STREAM["02 · EVENT STREAMING"]
         C["Kafka Producer"]
-        D["Apache Kafka"]
+        D[("Apache Kafka")]
         C --> D
     end
 
     subgraph CONTROL["03 · CONTROL PLANE"]
-        E["Spring Boot API"]
+        E["Spring Boot REST API"]
         F["Kafka Consumer"]
         G["Telemetry Processing"]
         D --> F
@@ -105,102 +104,105 @@ flowchart TB
         E --> G
     end
 
-    subgraph DATA["04 · DATA LAYER"]
+    subgraph DATA["04 · DATA PERSISTENCE"]
         H[("PostgreSQL")]
         G --> H
     end
 
-    subgraph INTEL["05 · INTELLIGENCE"]
-        I["Python Analytics"]
+    subgraph INTELLIGENCE["05 · ANALYTICS"]
+        I["Python Intelligence Module"]
     end
 
-    subgraph PRESENTATION["06 · PRESENTATION"]
+    subgraph UI["06 · PRESENTATION"]
         J["Next.js Dashboard"]
         K["Metrics & Recent Events"]
         J --> K
     end
 
     B --> C
+    B --> I
     H --> E
     E --> J
-    B --> I
-
-    classDef simulation fill:#172554,stroke:#60A5FA,color:#FFFFFF
-    classDef streaming fill:#3F1D0B,stroke:#FB923C,color:#FFFFFF
-    classDef control fill:#102D24,stroke:#34D399,color:#FFFFFF
-    classDef data fill:#312E81,stroke:#A5B4FC,color:#FFFFFF
-    classDef intelligence fill:#3B0764,stroke:#C084FC,color:#FFFFFF
-    classDef presentation fill:#164E63,stroke:#22D3EE,color:#FFFFFF
-
-    class A,B simulation
-    class C,D streaming
-    class E,F,G control
-    class H data
-    class I intelligence
-    class J,K presentation
 ```
 
-### Data Flow
+### Telemetry Lifecycle
 
-| Stage | Component     | Responsibility                        |
-| ----- | ------------- | ------------------------------------- |
-| 01    | Simulator     | Generates simulated network events    |
-| 02    | Producer      | Publishes telemetry messages          |
-| 03    | Kafka         | Transports events                     |
-| 04    | Consumer      | Receives telemetry messages           |
-| 05    | Control plane | Processes and exposes telemetry       |
-| 06    | PostgreSQL    | Persists structured data              |
-| 07    | Analytics     | Evaluates simulation measurements     |
-| 08    | Dashboard     | Displays metrics and recent telemetry |
+```text
+SIMULATION
+    |
+    v
+METRIC GENERATION
+    |
+    v
+KAFKA PRODUCER
+    |
+    v
+APACHE KAFKA
+    |
+    v
+SPRING BOOT CONSUMER
+    |
+    v
+TELEMETRY PROCESSING
+    |
+    v
+POSTGRESQL
+    |
+    v
+REST API
+    |
+    v
+NEXT.JS DASHBOARD
+```
 
 ---
 
-## ⚙ 04 — Technology Stack
+<a id="technology-stack"></a>
+## ⚙ 04 — TECHNOLOGY STACK
 
-### Backend Engineering
+### Backend & Simulation
 
-| Technology      | Role                                 |
-| --------------- | ------------------------------------ |
-| Java 21         | Control-plane implementation         |
-| Spring Boot 3.4 | REST APIs and application framework  |
-| Maven           | Java dependency and build management |
-| Python          | Simulation and analytics             |
-| Pytest          | Python automated tests               |
+| Technology | Purpose |
+|---|---|
+| Python 3.11+ | Simulation and analytics |
+| Java 21 | Control-plane implementation |
+| Spring Boot 3.4 | REST API and application framework |
+| Maven | Java dependency management |
+| Pytest | Python automated testing |
 
-### Data & Messaging
+### Data Engineering
 
-| Technology   | Role                          |
-| ------------ | ----------------------------- |
-| Apache Kafka | Event streaming               |
-| PostgreSQL   | Relational persistence        |
-| JSON Schema  | Telemetry contract validation |
+| Technology | Purpose |
+|---|---|
+| Apache Kafka | Event streaming |
+| PostgreSQL | Relational database |
+| JSON Schema | Telemetry contracts |
 
 ### Frontend & Infrastructure
 
-| Technology     | Role                            |
-| -------------- | ------------------------------- |
-| Next.js 15     | Web application framework       |
-| React          | User interface                  |
-| TypeScript     | Frontend type safety            |
-| CSS            | Dashboard styling               |
-| Docker         | Containerization                |
+| Technology | Purpose |
+|---|---|
+| Next.js 15 | Web application |
+| React | User interface |
+| TypeScript | Type-safe frontend |
+| CSS | Dashboard styling |
+| Docker | Containerization |
 | Docker Compose | Local multi-service environment |
 
 ---
 
-## ◈ 05 — Repository Structure
+## ◈ 05 — REPOSITORY STRUCTURE
 
 ```text
 ORION-6G/
 │
 ├── apps/
-│   │
 │   ├── simulator/
 │   │   ├── src/orion_simulator/
-│   │   │   ├── __init__.py
 │   │   │   ├── cli.py
 │   │   │   ├── engine.py
-│   │   │   └── models.py
+│   │   │   ├── models.py
+│   │   │   └── __init__.py
 │   │   ├── tests/
 │   │   ├── Dockerfile
 │   │   └── pyproject.toml
@@ -258,30 +260,24 @@ ORION-6G/
 └── README.md
 ```
 
-*Note: The repository may also contain earlier research documents, experiments, tests, and supporting configuration files.*
-
 ---
 
-## 🚀 06 — Quick Start
+<a id="getting-started"></a>
+## 🚀 06 — GETTING STARTED
 
 ### Prerequisites
 
-Install the following tools before running the complete local environment:
+| Requirement | Version |
+|---|---|
+| Python | 3.11+ |
+| Java | 21 |
+| Node.js | 20+ |
+| Docker Desktop | Recent version |
+| Git | Recent version |
 
-| Tool           | Purpose                   |
-| -------------- | ------------------------- |
-| Git            | Source control            |
-| Docker Desktop | Containers                |
-| Docker Compose | Multi-service startup     |
-| Python 3.11+   | Simulator and analytics   |
-| Java 21        | Spring Boot control plane |
-| Node.js 20+    | Next.js application       |
+### Step 1 — Clone Repository
 
-**Recommended local environment:** Windows 11 with PowerShell and Docker Desktop.
-
-### Step 1 — Clone the Repository
-
-```bash
+```powershell
 git clone https://github.com/akankshad1712/ORION-6G.git
 
 cd ORION-6G
@@ -289,85 +285,59 @@ cd ORION-6G
 
 ### Step 2 — Configure Environment
 
-PowerShell:
-
 ```powershell
 Copy-Item .env.example .env
 ```
 
-Review `.env` and update configuration values if required.
+Review the environment configuration before starting services.
 
-Do not commit real credentials or production secrets.
+Never commit actual secrets or production credentials.
 
-### Step 3 — Start the Platform
-
-From the repository root:
+### Step 3 — Launch the Platform
 
 ```powershell
 docker compose -f infra/docker-compose.yml up --build
 ```
 
-This command builds and starts the services defined in the Compose configuration.
+Docker Compose builds and starts the services defined in the project configuration.
 
-The first build may take several minutes because container images and application dependencies may need to be downloaded.
+### Step 4 — Access the Applications
 
-### Step 4 — Access the Services
+| Service | URL |
+|---|---|
+| Web Dashboard | http://localhost:3000 |
+| API Health | http://localhost:8080/actuator/health |
+| Telemetry Metrics | http://localhost:8080/api/v1/metrics |
 
-| Service            | Local URL                                                                      |
-| ------------------ | ------------------------------------------------------------------------------ |
-| Web dashboard      | [http://localhost:3000](http://localhost:3000)                                 |
-| Spring Boot health | [http://localhost:8080/actuator/health](http://localhost:8080/actuator/health) |
-| Telemetry metrics  | [http://localhost:8080/api/v1/metrics](http://localhost:8080/api/v1/metrics)   |
-
-The Kafka broker and PostgreSQL database are infrastructure services and do not necessarily expose browser-based interfaces.
-
-### Step 5 — Stop the Platform
+### Step 5 — Stop Services
 
 ```powershell
 docker compose -f infra/docker-compose.yml down
 ```
 
-To remove the Compose-managed volumes as well:
+To remove persisted volumes too:
 
 ```powershell
 docker compose -f infra/docker-compose.yml down -v
 ```
 
-**Warning:** The `-v` option deletes persisted local database and broker data.
+**Warning:** Removing volumes deletes local persisted database and broker data.
 
 ---
 
-## 🧪 07 — Running Individual Modules
+## 🧪 07 — INDIVIDUAL MODULE EXECUTION
 
-The modules can also be explored independently.
-
-### Python Network Simulator
-
-Move into the simulator directory:
+### Python Simulator
 
 ```powershell
 cd apps/simulator
-```
 
-Install the project:
-
-```powershell
 python -m pip install -e .
-```
 
-Run the command-line simulator:
-
-```powershell
 orion-sim
 ```
 
-Return to the root directory:
-
-```powershell
-cd ../..
-```
-
-### Python Intelligence Module
+### Python Analytics
 
 ```powershell
 cd apps/intelligence
@@ -375,45 +345,41 @@ cd apps/intelligence
 python -m pip install -e .
 
 python -m orion_intelligence.evaluate
-
-cd ../..
 ```
 
-The analytics module provides a baseline evaluation workflow. It should not be interpreted as a trained or production-ready AI model.
+### Python Tests
 
-### Run Python Tests
-
-From the repository root:
+Run from the repository root:
 
 ```powershell
 python -m pip install pytest
-```
 
-Simulator tests:
-
-```powershell
 python -m pytest apps/simulator/tests -v
+
+python -m pytest apps/intelligence/tests -v
 ```
 
-Analytics tests:
+### Java Tests
 
 ```powershell
-python -m pytest apps/intelligence/tests -v
+cd apps/control-plane
+
+mvn test
 ```
 
 ---
 
-## 🔌 08 — API Reference
+## 🔌 08 — CONTROL PLANE API
 
-The Spring Boot control plane exposes REST endpoints for health monitoring, telemetry, and experiment-related operations.
+The Java control plane provides REST endpoints for health monitoring and telemetry operations.
 
-| Method | Endpoint                   | Purpose                   |
-| ------ | -------------------------- | ------------------------- |
-| GET    | `/actuator/health`         | Application health        |
-| POST   | `/api/v1/telemetry`        | Submit telemetry          |
-| GET    | `/api/v1/metrics`          | Retrieve metrics          |
-| GET    | `/api/v1/telemetry/recent` | Retrieve recent telemetry |
-| POST   | `/api/v1/experiments`      | Create an experiment      |
+| Method | Endpoint | Purpose |
+|---|---|---|
+| GET | `/actuator/health` | Application health |
+| POST | `/api/v1/telemetry` | Submit telemetry |
+| GET | `/api/v1/metrics` | Retrieve metrics |
+| GET | `/api/v1/telemetry/recent` | Retrieve recent telemetry |
+| POST | `/api/v1/experiments` | Create experiment |
 
 Base URL:
 
@@ -421,214 +387,174 @@ Base URL:
 http://localhost:8080
 ```
 
-### Example Health Check
+### Health Check
 
 ```powershell
 Invoke-RestMethod http://localhost:8080/actuator/health
 ```
 
-### Example Metrics Request
+### Metrics Request
 
 ```powershell
 Invoke-RestMethod http://localhost:8080/api/v1/metrics
 ```
 
-### API Documentation Status
-
-These routes describe the intended control-plane interface. Verify each route against the current controller implementation before relying on it; not every operation is necessarily implemented or integration-tested in the current repository version.
+**Implementation note:** Verify individual routes against the current controller code. The table describes the intended API surface and should not be treated as proof that every operation has been integration-tested.
 
 ---
 
-## 📡 09 — Telemetry Model
+## 📡 09 — TELEMETRY CONTRACT
 
 ORION 6G uses structured telemetry events to represent simulated network observations.
 
-A typical event may include:
-
-| Field            | Description                       |
-| ---------------- | --------------------------------- |
-| `eventId`        | Unique event identifier           |
-| `cellId`         | Simulated network cell            |
-| `timestamp`      | Event timestamp                   |
-| `activeUes`      | Active user-equipment count       |
-| `latencyMs`      | Observed latency                  |
-| `throughputMbps` | Simulated throughput              |
+| Field | Description |
+|---|---|
+| `eventId` | Unique event identifier |
+| `cellId` | Simulated network cell |
+| `timestamp` | Event timestamp |
+| `activeUes` | Active user-equipment count |
+| `latencyMs` | Observed latency |
+| `throughputMbps` | Simulated throughput |
 | `packetLossRate` | Simulated packet-loss measurement |
 
-The event contract is maintained at:
+Schema location:
 
 ```text
 contracts/telemetry-event-v1.schema.json
 ```
 
-The schema is intended to provide a consistent structure between event producers and consumers.
+The contract provides a common structure for telemetry producers and consumers.
 
 ---
 
-## 🧠 10 — Research & Engineering Directions
+## 🧠 10 — RESEARCH DIRECTIONS
 
-ORION 6G is structured to support future exploration in the following areas.
+The modular design provides a foundation for future exploration.
 
-| Research Area        | Possible Extension                         |
-| -------------------- | ------------------------------------------ |
-| Network intelligence | ML-based congestion prediction             |
-| Resource allocation  | Dynamic resource scheduling                |
-| Network slicing      | Slice-aware resource management            |
-| Edge computing       | Edge workload placement                    |
-| Reliability          | Failure detection and recovery             |
-| Security             | Telemetry authentication and authorization |
-| Observability        | Distributed tracing and dashboards         |
-| Experimentation      | Reproducible performance benchmarks        |
+| Research Area | Potential Extension |
+|---|---|
+| Network Intelligence | ML-based congestion prediction |
+| Resource Allocation | Dynamic resource scheduling |
+| Network Slicing | Slice-aware resource management |
+| Edge Computing | Edge workload placement |
+| Reliability | Failure detection and recovery |
+| Security | Telemetry authentication |
+| Observability | Distributed tracing |
+| Experimentation | Reproducible benchmarks |
 
-These are research directions, not claims that every capability is currently implemented.
+These are potential extensions, not claims of completed functionality.
 
 ---
 
-## 🗺 11 — Development Roadmap
+<a id="roadmap"></a>
+## 🗺 11 — DEVELOPMENT ROADMAP
 
 ```mermaid
 flowchart LR
-    A["Phase 01<br/>Simulation Foundation"]
-    B["Phase 02<br/>Telemetry Pipeline"]
-    C["Phase 03<br/>Control Plane"]
-    D["Phase 04<br/>Monitoring Interface"]
-    E["Phase 05<br/>Intelligent Analytics"]
-    F["Phase 06<br/>Advanced Research"]
+    A["01<br/>Simulation"]
+    B["02<br/>Telemetry"]
+    C["03<br/>Control Plane"]
+    D["04<br/>Dashboard"]
+    E["05<br/>Intelligence"]
+    F["06<br/>Advanced Research"]
 
     A --> B --> C --> D --> E --> F
-
-    classDef done fill:#14532D,stroke:#4ADE80,color:#FFFFFF
-    classDef active fill:#1E3A8A,stroke:#60A5FA,color:#FFFFFF
-    classDef future fill:#3F3F46,stroke:#A1A1AA,color:#FFFFFF
-
-    class A done
-    class B,C,D active
-    class E,F future
 ```
 
-| Phase | Objective                             | Status                 |
-| ----- | ------------------------------------- | ---------------------- |
-| 01    | Python simulation foundation          | Implemented baseline   |
-| 02    | Telemetry event pipeline              | Initial implementation |
-| 03    | Java control plane                    | Initial implementation |
-| 04    | Web monitoring dashboard              | Initial implementation |
-| 05    | Advanced ML-based intelligence        | Planned                |
-| 06    | Advanced network research experiments | Planned                |
-
-*Status labels describe repository scope, not independently verified production readiness.*
+| Phase | Objective | Status |
+|---|---|---|
+| 01 | Python simulation foundation | Implemented baseline |
+| 02 | Telemetry pipeline | Initial implementation |
+| 03 | Java control plane | Initial implementation |
+| 04 | Web dashboard | Initial implementation |
+| 05 | Advanced ML intelligence | Planned |
+| 06 | Advanced network research | Planned |
 
 ---
 
-## 🔐 12 — Security & Reliability Considerations
+## 🔐 12 — SECURITY & RELIABILITY
 
-Security and reliability are important design considerations for any network-management platform.
+Security and reliability are important considerations for network-management systems.
 
-Current development priorities include:
+### Current Engineering Considerations
 
 - Environment-based configuration.
-- Separation of application and infrastructure services.
 - Structured telemetry contracts.
 - Database persistence.
-- Explicit service boundaries.
+- Service separation.
 - Input validation.
-- Automated testing.
+- Automated tests.
 
-### Current Limitations
+### Production Hardening Opportunities
 
-This is a local research prototype. It should not be deployed as a production network-management system without additional engineering.
-
-Production hardening would require:
-
-- Authentication and role-based authorization.
+- Authentication and authorization.
 - Secure Kafka configuration.
-- Database access controls and secret management.
-- TLS and secure service-to-service communication.
-- Idempotent event ingestion.
+- Database access controls.
+- TLS communication.
+- Idempotent event processing.
 - Retry and dead-letter handling.
-- High availability and disaster recovery.
-- Load, resilience, and security testing.
-- Production observability and alerting.
+- High availability.
+- Disaster recovery.
+- Load and resilience testing.
+- Production monitoring.
 
-See [`docs/security.md`](docs/security.md) and [`docs/operations.md`](docs/operations.md).
+See:
 
----
-
-## 📊 13 — Testing Strategy
-
-Testing is organized around the responsibilities of individual modules.
-
-| Layer         | Testing Focus                            |
-| ------------- | ---------------------------------------- |
-| Simulator     | Deterministic simulation behaviour       |
-| Analytics     | Metric evaluation and calculations       |
-| Control plane | Application and API behaviour            |
-| Database      | Persistence and schema compatibility     |
-| Messaging     | Kafka producer-consumer integration      |
-| Frontend      | Dashboard rendering and API connectivity |
-| System        | End-to-end service communication         |
-
-### Test Commands
-
-```powershell
-python -m pytest apps/simulator/tests -v
-
-python -m pytest apps/intelligence/tests -v
-```
-
-Java tests:
-
-```powershell
-cd apps/control-plane
-
-.\mvnw.cmd test
-```
-
-If the Maven wrapper is not included, use an installed Maven distribution:
-
-```powershell
-mvn test
-```
-
-**Validation note:** Test files are included in the repository, but successful end-to-end validation of every service should be established separately before claiming complete system verification.
+- [Security Documentation](docs/security.md)
+- [Operations Documentation](docs/operations.md)
 
 ---
 
-## 📚 14 — Documentation
+## 📊 13 — TESTING STRATEGY
 
-Additional technical documentation is available in the `docs/` directory.
+| Layer | Testing Focus |
+|---|---|
+| Simulator | Deterministic simulation behaviour |
+| Analytics | Metric calculations |
+| Control Plane | Application and API behaviour |
+| Database | Persistence and schema compatibility |
+| Messaging | Kafka integration |
+| Frontend | Dashboard rendering |
+| System | End-to-end communication |
 
-| Document                                             | Description                         |
-| ---------------------------------------------------- | ----------------------------------- |
-| [Architecture](docs/architecture.md)                 | System components and architecture  |
-| [Operations](docs/operations.md)                     | Local operation and troubleshooting |
-| [Research Methodology](docs/research-methodology.md) | Research and experiment approach    |
-| [Security](docs/security.md)                         | Security considerations             |
+The repository includes test files, but successful execution and end-to-end integration should be verified separately before claiming full system validation.
 
 ---
 
-## ⚖ 15 — Scope & Limitations
+## 📚 14 — DOCUMENTATION
 
-ORION 6G is an experimental software platform.
+| Document | Description |
+|---|---|
+| [Architecture](docs/architecture.md) | System architecture |
+| [Operations](docs/operations.md) | Setup and troubleshooting |
+| [Research Methodology](docs/research-methodology.md) | Experiment methodology |
+| [Security](docs/security.md) | Security considerations |
 
-It currently does not claim to provide:
+---
+
+## ⚖ 15 — SCOPE & LIMITATIONS
+
+ORION 6G is an experimental software research platform.
+
+It does not currently claim to provide:
 
 - A physical 6G radio access network.
 - Real over-the-air transmission.
-- Commercial telecom-grade network slicing.
 - 3GPP standards compliance.
+- Commercial telecom-grade network slicing.
 - Production-scale distributed infrastructure.
 - Validated real-world network performance.
-- A trained, production-ready autonomous network intelligence system.
+- A trained production-ready autonomous network intelligence system.
 
-Simulation results are software-generated observations and must not be presented as real telecommunications measurements.
+All simulation results represent software-generated observations.
 
 ---
 
-## 🌌 16 — Long-Term Vision
+## 🌌 16 — LONG-TERM VISION
 
-The long-term vision of ORION 6G is to evolve into an extensible research environment for intelligent network operations.
+The long-term vision is to evolve ORION 6G into an extensible research environment for intelligent network operations.
 
-Potential future capabilities include:
+Potential directions include:
 
 - Multi-cell simulation experiments.
 - AI-assisted network optimization.
@@ -639,11 +565,11 @@ Potential future capabilities include:
 - Reproducible research benchmarks.
 - Advanced telemetry visualization.
 
-The objective is to build a transparent engineering platform where network behaviour can be simulated, measured, analyzed, and improved through repeatable experiments.
+> The goal: make network behaviour measurable, experimentation reproducible, and intelligent network research more accessible.
 
 ---
 
-## 👩‍💻 17 — Author
+## 👩‍💻 AUTHOR
 
 **Akanksha Deshmukh**
 
@@ -654,12 +580,18 @@ Software Engineer | Backend Development | Python | Java | AI/ML
 
 ---
 
-## 📄 18 — License
+## 📄 LICENSE
 
-This project is distributed under the MIT License.
+Distributed under the MIT License.
 
-See the [`LICENSE`](LICENSE) file for details.
+See [LICENSE](LICENSE) for details.
 
 ---
 
-\<p align="center">   \<strong>◈ ORION 6G\</strong>   \<br/>   \<em>Engineering the foundations of intelligent network research.\</em>   \<br/>\<br/>   \<sub>SIMULATE · OBSERVE · ANALYSE · ORCHESTRATE · EVOLVE\</sub> \</p>
+<p align="center">
+  <strong>◈ ORION 6G</strong>
+  <br/>
+  <em>Engineering the foundations of intelligent network research.</em>
+  <br/><br/>
+  SIMULATE · OBSERVE · ANALYSE · ORCHESTRATE · EVOLVE
+</p>

@@ -1,0 +1,32 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+dist/
+build/
+*.egg-info/
+
+# Java
+target/
+.idea/
+*.iml
+
+# Node
+node_modules/
+.next/
+out/
+
+# Secrets and local state
+.env
+.env.*
+!.env.example
+*.log
+*.sqlite3
+
+# Generated experiment outputs
+experiments/results/*
+!experiments/results/.gitkeep

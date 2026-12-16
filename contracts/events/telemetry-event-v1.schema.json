@@ -1,0 +1,70 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "ORION Telemetry Event v1",
+  "type": "object",
+  "required": [
+    "event_id",
+    "experiment_id",
+    "cell_id",
+    "observed_at",
+    "sequence_number",
+    "metrics"
+  ],
+  "properties": {
+    "event_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "experiment_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "cell_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "observed_at": {
+      "type": "string"
+    },
+    "sequence_number": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "metrics": {
+      "type": "object",
+      "required": [
+        "throughput_mbps",
+        "latency_ms",
+        "packet_loss_pct",
+        "active_ues",
+        "resource_utilization_pct"
+      ],
+      "properties": {
+        "throughput_mbps": {
+          "type": "number",
+          "minimum": 0
+        },
+        "latency_ms": {
+          "type": "number",
+          "minimum": 0
+        },
+        "packet_loss_pct": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "active_ues": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "resource_utilization_pct": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false
+}

@@ -1,0 +1,7 @@
+{
+  "experiment_id": "orion-congestion-seed-42",
+  "scenario": "congestion",
+  "seed": 42,
+  "steps": 120,
+  "cells": 3
+}

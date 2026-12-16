@@ -1,0 +1,7 @@
+{
+  "experiment_id": "orion-baseline-seed-42",
+  "scenario": "baseline",
+  "seed": 42,
+  "steps": 120,
+  "cells": 3
+}

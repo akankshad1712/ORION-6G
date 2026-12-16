@@ -1,0 +1,7 @@
+{
+  "experiment_id": "orion-telemetry-degradation-seed-42",
+  "scenario": "telemetry_degradation",
+  "seed": 42,
+  "steps": 120,
+  "cells": 3
+}

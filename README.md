@@ -35,7 +35,7 @@
 
 It brings together simulation, event-driven processing, backend engineering, data persistence, and monitoring into one extensible software environment.
 
-> Build a research environment where network behaviour can be simulated, observed, measured, analysed, and improved through reproducible experiments.
+
 
 ### Core Capabilities
 
